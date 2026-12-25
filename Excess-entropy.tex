@@ -1,0 +1,669 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[letterpaper,top=1.05in,bottom=1in,left=1.13in,right=1.13in,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\usepackage{array,longtable,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,patterns}
+\definecolor{ink}{gray}{0}
+\usepackage[hidelinks,pdftitle={Excess entropy and the Bernoulli property}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\R}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Excess entropy and strong mixing}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\begin{document}
+\title{\bfseries\color{ink} Excess entropy and the Bernoulli property\\ under strong mixing}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+\maketitle
+\thispagestyle{plain}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\dd}{\,\mathrm d}
+\newtheorem{cor}[theorem]{Corollary}
+\begin{abstract}
+Let $X$ be stationary on a finite alphabet with entropy rate $h$ and write $E_n=H(X_1^n)-nh$. We prove that if $X$ is strongly mixing and $\liminf E_n/\log n<\infty$, then its shift is Bernoulli. The rate of strong mixing may be arbitrarily slow. For polynomial mixing, $E_n=o((\log n)^2)$ suffices. The proof uses a coupling of conditional word laws and a change of measure for square roots of likelihood ratios. On many scales a failure of very weak Bernoulli forces large conditional likelihoods. On replacing the scale by four times its value these same likelihoods impose a loss of information. The losses cannot be sustained under the stated growth bounds. Separately, bounded mutual information along a subsequence between the past and an $n$-word after a linear gap suffices, even without a bound on $E_n$ beyond sublinearity.
+\end{abstract}
+
+\section{The question and the bounds}\label{sec:question}
+
+\phantomsection\label{n:proc}Let $X=(X_i)_{i\in\Z}$ be stationary on a finite alphabet. Write $X_i^j=(X_i,\ldots,X_j)$, let $U=X_{-\infty}^0$ have law $\sigma$, and put $\cP=\sigma(U)$. \phantomsection\label{n:alpha}The Rosenblatt coefficient is
+\[
+ \alpha(n)=\sup_{A\in\cP,\ B\in\sigma(X_i:i\ge n)}
+ |\Pp(A\cap B)-\Pp(A)\Pp(B)|.
+\]
+Strong mixing means $\alpha(n)\to0$. \phantomsection\label{n:ent}All logarithms in entropy and information are natural. Define $H_n=H(X_1^n)$, $h=\lim H_n/n$ and
+\[
+ E_n=H_n-nh=I(U;X_1^n),\qquad \delta_k=E_{2k}-E_k .
+\]
+The information identity follows from the conditional entropy formula for $h$. The increments of $E_n$ are nonnegative and decreasing to zero. We use $E_0=0$.
+
+In the 1970s Ornstein asked whether every such strongly mixing process is isomorphic to a Bernoulli shift \cite[Section~2.7, Question~4]{Br}. Weak Bernoulli (absolutely regular) processes are Bernoulli \cite{FO}. For Markov shifts with a general state space, McCabe and Shields proved the Bernoulli property when the spectrum of the transition operator, apart from the eigenvalue one, lies in a smaller disc \cite{MS}, and Ornstein and Shields proved it for mixing Markov shifts of kernel type \cite{OS}; see \cite[pp.~72--73]{Shields}. Under strong mixing alone the known positive results require a rate. Martin proved that a process on $p$ letters is Bernoulli when $\alpha(k)=O(p^{-a_k})$ with $a_k/k\to\infty$ \cite{Martin}, and Strittmatter also obtained an affirmative answer under a fast rate \cite{Stritt}; see \cite[Section~2.7]{Br}. We give sufficient conditions in terms of the growth of the information shared across a cut. The general question remains open.
+
+\begin{theorem}\label{main}
+Each of the following hypotheses on a stationary strongly mixing finite-alphabet process suffices for its two-sided shift to be Bernoulli.
+\begin{enumerate}
+\item $\displaystyle\liminf_{n\to\infty} E_n/\log n<\infty$.
+\item For some $c>0$, $\alpha(n)=O(n^{-c})$, and either
+\[
+ E_n=o((\log n)^2)\quad\text{or}\quad
+ \liminf_{n\to\infty}\frac{E_n\log\log n}{(\log n)^2}<\infty .
+\]
+\item $\log(1/\alpha(n))/\log n\to\infty$ and $E_n=O((\log n)^2)$.
+\end{enumerate}
+\end{theorem}
+
+Figure~\ref{fig:cover} shows the range of the three assertions. There is no Markov assumption. The first assertion allows unbounded information between the past and future. In particular a counterexample to Ornstein's question must have $E_n/\log n\to\infty$. When $E_n$ stays bounded the first assertion is classical: the past and the whole future then have finite mutual information, so their joint law has a density with respect to the product of its marginals; strong mixing makes the remote future trivial, and reverse martingale convergence applied to that density shows that the process is weak Bernoulli, hence Bernoulli \cite{FO}. What is new in the first assertion concerns unbounded $E_n$. The conclusions concern measurable isomorphism, with no prescribed coding radius. The case $\alpha(n)=0$ for some $n$ follows by independence after a fixed gap and the very weak Bernoulli criterion. Henceforth take all coefficients positive.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1.35cm,font=\small]
+\draw[->] (0,0) -- (6.6,0) node[right] {$\log n$};
+\draw[->] (0,0) -- (0,3.3) node[above] {$E_n$};
+\foreach \x in {0,1,...,6} {\draw (\x,0) -- (\x,-0.06) node[below] {$\x$};}
+\foreach \y in {0,1,2,3} {\draw (0,\y) -- (-0.06,\y) node[left] {$\y$};}
+\draw[dashed,ink!70] (1.6,0.3850) -- (6.3,2.7350);
+\foreach \p in {(0.0000,0.1931), (0.6931,0.3297), (1.0986,0.4356), (1.3863,0.5223), (1.7918,0.6595), (2.1972,0.8122), (2.5649,0.9616), (2.9957,1.1472), (3.4012,1.3299), (3.8067,1.5183), (4.2485,1.7282), (4.6052,1.9003), (5.0106,2.0980), (5.3936,2.2861), (5.7991,2.4863), (6.2146,2.6923)} {\fill[ink] \p circle (1.6pt);}
+\foreach \p in {(0.0000,0.3681), (0.6931,0.3681), (1.0986,0.3681), (1.3863,0.3681), (1.7918,0.3681), (2.1972,0.3681), (2.5649,0.3681), (2.9957,0.3681), (3.4012,0.3681), (3.8067,0.3681), (4.2485,0.3681), (4.6052,0.3681), (5.0106,0.3681), (5.3936,0.3681), (5.7991,0.3681), (6.2146,0.3681)} {\draw[ink] \p ++(-1.4pt,-1.4pt) rectangle ++(2.8pt,2.8pt);}
+\node[anchor=south east] at (5.1,2.55) {mixture of i.i.d.\ sequences};
+\node[anchor=south east] at (6.3,0.42) {two-state Markov chain};
+\end{tikzpicture}
+\caption{Computed values of $E_n$ for two stationary binary processes, from exact formulas. Dots: a parameter $\theta$ is drawn uniformly from $[0,1]$ and then an i.i.d.\ Bernoulli$(\theta)$ sequence, so that $H_n=\log(n+1)+(n+1)^{-1}\sum_{k=0}^{n}\log\binom nk$ and $h=1/2$. The dashed line has slope $1/2$. Squares: the symmetric Markov chain that changes state with probability $0.1$, for which $E_n=\log 2-H(0.1,0.9)$ for every $n\ge1$. The mixture has bounded $E_n/\log n$ but is not ergodic, so its shift is not Bernoulli; some mixing hypothesis is needed in the first assertion of Theorem~\ref{main}.}
+\label{fig:growth}
+\end{figure}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node at (1.9,0.35) {any rate};
+\node at (5.7,0.35) {$\alpha(n)=O(n^{-c})$};
+\node at (9.5,0.35) {faster than polynomial};
+\node[anchor=east] at (-0.15,0.35) {growth of $E_n$};
+\node[anchor=east] at (-0.15,-0.35) {bounded};
+\draw[ink,fill=ink!30] (0.0,-0.00) rectangle (3.8,-0.70);
+\node at (1.90,-0.35) {classical};
+\draw[ink,fill=ink!30] (3.8,-0.00) rectangle (7.6,-0.70);
+\node at (5.70,-0.35) {classical};
+\draw[ink,fill=ink!30] (7.6,-0.00) rectangle (11.4,-0.70);
+\node at (9.50,-0.35) {classical};
+\node[anchor=east] at (-0.15,-1.05) {$\liminf E_n/\log n<\infty$};
+\draw[ink,fill=ink!18] (0.0,-0.70) rectangle (3.8,-1.40);
+\node at (1.90,-1.05) {Thm.~\ref*{main}(1)};
+\draw[ink,fill=ink!18] (3.8,-0.70) rectangle (7.6,-1.40);
+\node at (5.70,-1.05) {Thm.~\ref*{main}(1)};
+\draw[ink,fill=ink!18] (7.6,-0.70) rectangle (11.4,-1.40);
+\node at (9.50,-1.05) {Thm.~\ref*{main}(1)};
+\node[anchor=east] at (-0.15,-1.75) {$o((\log n)^2)$};
+\draw[ink,fill=white] (0.0,-1.40) rectangle (3.8,-2.10);
+\node at (1.90,-1.75) {not covered};
+\draw[ink,fill=ink!18] (3.8,-1.40) rectangle (7.6,-2.10);
+\node at (5.70,-1.75) {Thm.~\ref*{main}(2)};
+\draw[ink,fill=ink!18] (7.6,-1.40) rectangle (11.4,-2.10);
+\node at (9.50,-1.75) {Thm.~\ref*{main}(2)};
+\node[anchor=east] at (-0.15,-2.45) {$O((\log n)^2)$};
+\draw[ink,fill=white] (0.0,-2.10) rectangle (3.8,-2.80);
+\node at (1.90,-2.45) {not covered};
+\draw[ink,fill=white] (3.8,-2.10) rectangle (7.6,-2.80);
+\node at (5.70,-2.45) {not covered};
+\draw[ink,fill=ink!18] (7.6,-2.10) rectangle (11.4,-2.80);
+\node at (9.50,-2.45) {Thm.~\ref*{main}(3)};
+\node[anchor=east] at (-0.15,-3.15) {faster growth};
+\draw[ink,fill=white] (0.0,-2.80) rectangle (3.8,-3.50);
+\node at (1.90,-3.15) {not covered};
+\draw[ink,fill=white] (3.8,-2.80) rectangle (7.6,-3.50);
+\node at (5.70,-3.15) {not covered};
+\draw[ink,fill=white] (7.6,-2.80) rectangle (11.4,-3.50);
+\node at (9.50,-3.15) {not covered};
+\end{tikzpicture}
+\caption{What Theorem~\ref{main} covers. Columns are assumptions on the mixing rate and rows are assumptions on $E_n$. The row $o((\log n)^2)$ also allows $\liminf E_n\log\log n/(\log n)^2<\infty$. Theorem~\ref{overlap} gives a test of a different kind, and Theorem~\ref{general} is somewhat more general than the last column; neither is shown.}
+\label{fig:cover}
+\end{figure}
+\begin{theorem}\label{general}
+\phantomsection\label{n:ab}Set
+\[
+ A_t=\log(1/\alpha(t+1)),\quad
+ b_J=1+E_{2^J}/J,\qquad a_J=A_{\lfloor2^{J/4}\rfloor}.
+\]
+It suffices that on an unbounded increasing sequence of integers $J\ge 2$ with successive ratios at least two,
+\begin{equation}\label{series}
+ b_J=o(a_J),\qquad b_J\le J^2,\qquad
+ \sum_J\frac{J}{b_J\log J}=\infty.
+\end{equation}
+\end{theorem}
+
+For the lower limits in Theorem~\ref{main}, use $J=\lfloor\log_2 n\rfloor$ on a witnessing sequence and thin to the required ratios. In the first case $b_J$ is bounded. In the polynomial lower-limit case it is $O(J/\log J)$ and $a_J$ is at least a fixed positive multiple of $J$. For the all-length bounds use $J=2^r$. Then $b_J=O(J)$, so the summands dominate a constant times $1/r$, and the respective rate conditions give $b_J=o(a_J)$. This proves Theorem~\ref{main} from Theorem~\ref{general}, whose proof is outlined in Figure~\ref{fig:argument}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[draw=ink,fill=white,align=center,text width=5.6cm,inner sep=4pt] (a) at (0,0) {suppose not Bernoulli: $D_t\ge\Delta>0$ (Lemma~\ref*{diam})};
+\node[draw=ink,fill=white,align=center,text width=5.6cm,inner sep=4pt] (b) at (0,-1.35) {gap inequality~\eqref{gap}: $\beta(2k+n,n)\ge\Delta/3$ at all but $o(J)$ scales};
+\node[draw=ink,fill=white,align=center,text width=5.6cm,inner sep=4pt] (c) at (0,-2.7) {so $\Pp(L_k>A_n/2)\ge\Delta/4$ on at least $J/6$ scales (Lemma~\ref*{lower})};
+\node[draw=ink,fill=white,align=center,text width=5.6cm,inner sep=4pt] (d) at (0,-4.05) {each costs $\Delta a_J/64$ in $I_{4k}-I_k$ (Lemma~\ref*{drift})};
+\node[draw=ink,fill=ink!10,align=center,text width=5.6cm,inner sep=4pt] (e) at (0,-5.4) {the increments telescope to at least $-2E_{2^J}$, contradicting $b_J=o(a_J)$};
+\foreach \u/\v in {a/b,b/c,c/d,d/e} {\draw[-{Stealth},ink] (\u) -- (\v);}
+\end{tikzpicture}
+\caption{The argument for Theorem~\ref{general}. The scales are $k=2^j$ with $J/3\le j\le 2J/3$, and $n=k/\lambda$ with $\lambda$ of the order of $b_J$.}
+\label{fig:argument}
+\end{figure}
+\section{Coupling the middle of a word last}\label{sec:middle}
+
+\phantomsection\label{n:W}Write $W_t$ for optimal transport with cost the fraction of unequal letters of two $t$-words. Put $K_t(u)=\law(X_1^t\mid U=u)$ and
+\[
+ D_t=\sup_{\gamma\in\Gamma(\sigma,\sigma)}
+ \int W_t(K_t(u),K_t(u'))\,d\gamma(u,u'),
+\]
+where $\Gamma(\sigma,\sigma)$ denotes all couplings of the two indicated marginals. We use all couplings since two histories updated by a coupling need not be independent. Stationarity ensures that each updated history still has law $\sigma$ after averaging. Optimal finite-word couplings may be selected measurably by breaking ties between the finitely many feasible basic solutions in a fixed order.
+
+\begin{lemma}\label{diam}
+The sequence $tD_t$ is subadditive. Write $\Delta=\lim_t D_t=\inf_t D_t$. If $\Delta=0$ then the process is Bernoulli. Moreover, for $g,n,s\ge1$, writing
+\[
+ \beta(g,n)=\E\|\law(X_{g+1}^{g+n}\mid U)-\law(X_1^n)\|_{\tv},
+\]
+where \phantomsection\label{n:tv}$\norm{\mu-\nu}_{\tv}=\sup_A|\mu(A)-\nu(A)|$ is half the $\ell^1$ distance, one has
+\begin{equation}\label{gap}
+ (g+n)D_{g+n}\le 2n\beta(g,n)+g D_s+s+\sqrt{2sg E_n}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use optimal couplings successively for the first and second pieces of a word, conditional on the two histories at the beginning of each piece. Each side has the correct predictive law, and the expected costs are bounded by the respective lengths times their $D_t$. This proves subadditivity. For independent initial histories, convexity bounds the expected distance of $K_t(U)$ to the unconditioned word law by $D_t$. Conditioning on any finite past instead can only decrease the expected distance. If $\Delta=0$, Markov's inequality gives the very weak Bernoulli condition and Ornstein's theory applies: a very weak Bernoulli process is finitely determined, and a finitely determined process is isomorphic to a Bernoulli shift \cite[Theorems~12.3, 11.3 and~11.2]{Shields}.
+
+For \eqref{gap} start from any coupled histories. Draw the two delayed words $Y=X_{g+1}^{g+n}$ and $Y'$ by maximal coupling, comparing their laws through the stationary word law. This costs at most $2n\beta(g,n)$ in expected unnormalized Hamming distance. Fill the preceding $g$ letters chronologically in $s$-blocks using optimal couplings of each side's predictive law given its history and its own delayed word. These prescriptions preserve the required marginals for each initial pair.
+
+At each complete block, first compare the two conditional kernels to their ordinary predictions without the delayed words. The ordinary predictions cost at most $sD_s$ in expectation. For each side the chain rule bounds the sum of expected divergences of the actual kernels from the ordinary predictions by
+\[
+ I(X_1^g;Y\mid U)=H(Y\mid U)-H(Y\mid U,X_1^g)\le H_n-nh=E_n.
+\]
+Indeed the second conditional entropy is exactly $nh$, and omitting a final incomplete block can only reduce the sum. Pinsker's inequality and Cauchy--Schwarz give a total additional cost on both sides of at most $2s\sqrt{(g/s)E_n/2}$. Charge the incomplete block in full.
+\end{proof}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small]
+\fill[ink!15] (0,0) rectangle (3,0.7);
+\node at (1.5,0.35) {past $U$, $U'$};
+\draw (3,0) rectangle (9.4,0.7);
+\foreach \x in {4.3,5.6,6.9,8.2} {\draw (\x,0) -- (\x,0.7);}
+\fill[pattern=north east lines,pattern color=ink!60] (8.2,0) rectangle (9.4,0.7);
+\foreach \x/\lab in {3.65/$s$,4.95/$s$,6.25/$s$,7.55/$s$} {\node at (\x,0.35) {\lab};}
+\fill[ink!35] (9.4,0) rectangle (13,0.7);
+\node at (11.2,0.35) {words $Y$, $Y'$};
+\draw[decorate,decoration={brace,amplitude=5pt}] (3,0.85) -- (9.4,0.85) node[midway,above=5pt] {gap of length $g$};
+\draw[decorate,decoration={brace,amplitude=5pt}] (9.4,0.85) -- (13,0.85) node[midway,above=5pt] {length $n$};
+\draw[->] (11.2,-0.1) -- (11.2,-0.6);
+\node[align=center] at (11.2,-1.05) {first: maximal coupling\\ cost at most $2n\beta(g,n)$};
+\draw[->] (3.3,-0.35) -- (8.9,-0.35);
+\node[align=center] at (6.1,-1.05) {then: the gap, block by block, given\\ each past and its own word};
+\end{tikzpicture}
+\caption{The coupling in the proof of \eqref{gap}. The two delayed words are drawn first and the letters between the past and the words are filled in afterwards. The hatched incomplete block is charged in full.}
+\label{fig:gap}
+\end{figure}
+\section{Likelihoods at one scale and the next}\label{sec:like}
+
+\phantomsection\label{n:S}For $k\ge1$ let $S=X_{k+1}^{2k}$, let $\pi$ denote the law of a $k$-word and put
+\[
+ r_k(u,y)=\frac{\Pp(S=y\mid U=u)}{\pi(y)},\quad
+ L_k=\log r_k(U,S),\quad I_k=\E L_k.
+\]
+We use only positive marginal atoms. In particular $0\le I_k\le E_k$. The following two estimates have opposite effects. The first forces large values of $L_k$ when coupling fails. The second charges those values to an information difference.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=1cm,font=\small]
+\foreach \y in {0,-1.8} {
+  \fill[ink!15] (-0.9,\y) rectangle (0,\y+0.6);
+  \node at (-0.45,\y+0.3) {$U$};
+  \draw (0,\y) rectangle (1,\y+0.6);
+  \fill[ink!35] (1,\y) rectangle (2,\y+0.6);
+  \node at (1.5,\y+0.3) {$S$};
+}
+\draw (2,0) rectangle (2.5,0.6);
+\fill[ink!55] (2.5,0) rectangle (3,0.6);
+\node[white] at (2.75,0.3) {$W$};
+\foreach \x/\lab in {0/0,1/k,2/2k,3/{\;\;2k+2n}} {\node[above] at (\x,0.6) {$\scriptstyle \lab$};}
+\node[right] at (3.3,0.3) {Lemma \ref*{lower}: $g=2k+n$};
+\draw (2,-1.8) rectangle (4,-1.2);
+\fill[ink!55] (4,-1.8) rectangle (8,-1.2);
+\fill[ink!80] (4,-1.8) rectangle (5,-1.2);
+\node[white] at (4.5,-1.5) {$Z$};
+\node[white] at (6.5,-1.5) {$V$ (contains $Z$)};
+\foreach \x/\lab in {0/0,1/k,2/2k,4/4k,5/5k,8/8k} {\node[above] at (\x,-1.2) {$\scriptstyle \lab$};}
+\node[below] at (3,-1.85) {Lemma \ref*{drift}: $2k$ omitted letters between $S$ and $Z$};
+\end{tikzpicture}
+\caption{Positions of the words. The upper line is drawn with $n=k/2$; the lower line shows the passage from scale $k$ to scale $4k$.}
+\label{fig:positions}
+\end{figure}
+\begin{lemma}\label{lower}
+For even $k$ and $1\le n\le k$, put $\lambda=k/n$. Then
+\[
+ \beta(2k+n,n)\le
+ \sqrt{2\delta_{k/2}/\lambda}+e^{-A_n/2}+\Pp(L_k>A_n/2).
+\]
+\end{lemma}
+\begin{proof}
+Take $W=X_{2k+n+1}^{2k+2n}$. Replace the conditional law of $W$ given $(U,S)$ by the law given just $S$. The mean total variation cost is at most
+\[
+ \sqrt{I(U;W\mid S)/2}\le
+ \sqrt{(E_{k+2n}-E_k)/2}\le\sqrt{2\delta_{k/2}/\lambda}.
+\]
+The middle inequality follows by including all sites before $S$ in the history and all $2n$ sites following $S$ in the target. The last uses decreasing increments.
+
+The resulting law of $W$ given $U=u$ differs from the stationary law on an event $B$ by the covariance of $r_k(u,S)$ and $\ind_{\{W\in B\}}$ in the true stationary law of $(S,W)$. Set the density to zero where it exceeds $e^{A_n/2}$. The bounded part contributes at most $e^{A_n/2}\alpha(n+1)$ by level sets, uniformly in $B$ for each $u$. The remaining part contributes at most its mass, which averages over $u$ to the stated tail.
+\end{proof}
+\subsection{Compression outside a small set}
+\phantomsection\label{n:Q}Let $Q$ be any stationary kernel with invariant probability $\pi$ on a finite set, let $\Pi f=\pi(f)\ind$, $C=Q-\Pi$, and set $R(dx,dy)=\pi(dx)Q(x,dy)$. Write $M_D$ for multiplication by the indicator of a set $D$.
+
+\begin{lemma}\label{trim}
+If $a=\sup_{D,F}|\langle\ind_D,C\ind_F\rangle|$ is sufficiently small and positive, there is a set $B$ such that
+\[
+ \pi(B^c)\le a^{1/4}/4,\qquad \|M_B C M_B\|_{2\to2}\le C_0 a^{1/8}
+\]
+for an absolute constant $C_0$.
+\end{lemma}
+This is a form of the principle that strong mixing gives small maximal correlation outside exceptional sets. See Bradley \cite[Theorems~1.2 and~1.3]{Small}. The compressed operator used here admits the following elementary quantitative bound.
+\begin{proof}
+\phantomsection\label{n:eps}Put $\eps=a^{1/4}$. Successively remove disjoint sets $D$ of mass in $(0,\eps/4]$ with $R(D,D)>\eps\pi(D)$, always choosing one of mass at least half the supremum available in the remainder. At a first crossing of total deleted mass $\eps/4$, the union $N$ would have mass at most $\eps/2$, so
+\[
+ \eps\pi(N)<R(N,N)\le\pi(N)^2+a
+ \le(\eps/2+4a/\eps)\pi(N)<\eps\pi(N).
+\]
+In the limiting remainder $B$ no eligible set survives, since otherwise the deleted masses could not tend to zero. For either $W=R$ or $W=\pi\otimes\pi$, a nonnegative $h$ supported on a subset of $B$ of mass at most $\eps/4$ therefore satisfies
+\[
+ \int\min(h(x)^2,h(y)^2)\dd W\le\eps\|h\|_2^2,\qquad
+ \int\max(h(x)^2,h(y)^2)\dd W\le2\|h\|_2^2 .
+\]
+The first inequality follows by integration of level sets. Thus $\int h(x)h(y)\dd W\le\sqrt{2\eps}\|h\|_2^2$.
+
+Take unit vectors $f,g$ supported on $B$ and put $T=8/\eps$. Truncate each to zero above absolute value $T$. The truncated bilinear form for $C$ is bounded by $4aT^2$ by integration of level sets. On the omitted region at least one absolute value exceeds $T$. If the other is at most $\sqrt T$, bound the absolute product by $(f(x)^2+g(y)^2)/\sqrt T$. Otherwise use $h(x)h(y)$ with $h=\max(|f|,|g|)\ind_{\{\max(|f|,|g|)>\sqrt T\}}$. Its squared norm is at most two and its support has mass at most $2/T=\eps/4$. Applying the estimates for both measures gives $4aT^2+4/\sqrt T+4\sqrt{2\eps}$ as an upper bound on the original form in absolute value.
+\end{proof}
+
+\subsection{A loss in predictive information}
+
+\begin{lemma}\label{drift}
+There is an absolute $K$ such that for every sufficiently large $k$ and $1\le n\le k$ with $A_n$ sufficiently large, one has
+\begin{align}
+ I_{4k}-I_k
+ &\le 4(E_{4k}-E_k)+K \nonumber\\
+ &\quad-\frac{A_n}{8}\left(\Pp(L_k>A_n/2)-e^{-A_n/4}\right)_+ .
+ \label{driftineq}
+\end{align}
+Here $x_+=\max(0,x)$. The scale ratio four does not depend on the shorter length $n$ in Lemma~\ref{lower}.
+\end{lemma}
+\begin{proof}
+\phantomsection\label{n:V}Let $V=X_{4k+1}^{8k}$ and let $Z$ be its first $k$ letters. Then $S,Z$ have marginal $\pi$ and are separated by $2k$ omitted letters. Write $Q$ for the conditional law of $Z$ given $S$. It has cut coefficient at most $e^{-A_n}$. Lemma~\ref{trim} gives $T$ with
+\[
+ \pi(T^c)\le e^{-A_n/4}/4,\qquad
+ \|M_T(Q-\Pi)M_T\|_{2\to2}\le C_0 e^{-A_n/8}.
+\]
+If the cut coefficient is zero, take the full space.
+
+\phantomsection\label{n:P}Let $P_0$ be the true law of $(U,S,Z,V)$. Define $P_1$ by retaining the true pair $(U,S)$, drawing $Z$ from $Q(S,\cdot)$, and completing $V$ by its ordinary conditional law given $Z$. Both $U$ and $V$ have the correct marginals (Figure~\ref{fig:comparison}). The entropy chain rule gives
+\begin{align*}
+ \KL(P_0\Vert P_1)
+ &= I(U;Z\mid S)+I(U,S;V\mid Z)\\
+ &\le 2(E_{4k}-E_k).
+\end{align*}
+For the first term include the whole earlier past and the $2k$ omitted letters after $S$ in the respective arguments. For the second use all symbols preceding $Z$ and the remaining $3k$ sites of $V$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[anchor=east] at (-0.2,0) {$P_0$};
+\node[anchor=east] at (-0.2,-1.7) {$P_1$};
+\foreach \y in {0,-1.7} {
+  \node[draw=ink,fill=ink!15,minimum width=1.6cm,minimum height=0.6cm] (U) at (0.8,\y) {$U$};
+  \node[draw=ink,fill=ink!35,minimum width=1.2cm,minimum height=0.6cm] (S) at (2.9,\y) {$S$};
+  \node[draw=ink,fill=ink!35,minimum width=1.2cm,minimum height=0.6cm] (Z) at (7.2,\y) {$Z$};
+  \node[draw=ink,minimum width=2.6cm,minimum height=0.6cm] (V) at (9.9,\y) {rest of $V$};
+  \node at (5.05,\y) {$\cdots\ 2k$ letters $\cdots$};
+}
+\draw[-{Stealth},ink] (2.9,-2.1) to[bend right=14] node[midway,below] {$Z\sim Q(S,\cdot)$} (7.2,-2.1);
+\draw[-{Stealth},ink] (7.2,-1.3) to[bend left=25] node[midway,above] {$V$ given $Z$} (9.9,-1.3);
+\node[anchor=west] at (0,-3.2) {$P_0$ is the true law; $\mathrm{KL}(P_0\Vert P_1)\le 2(E_{4k}-E_k)$.};
+\end{tikzpicture}
+\caption{The comparison law in the proof of Lemma~\ref{drift}. In $P_1$ the word $Z$ forgets $U$ and everything between $S$ and $Z$, and the remaining letters of $V$ forget everything before $Z$. The square-root estimate~\eqref{root} is made under $P_1$ and moved to $P_0$ at the price of the divergence.}
+\label{fig:comparison}
+\end{figure}
+\phantomsection\label{n:G}Write $G=\{S,Z\in T\}$, $d=A_n/8$, $R=r_{4k}(U,V)$. We claim
+\begin{equation}\label{root}
+ \E_{P_1}\left[\sqrt R\,
+   \exp\{-\tfrac12(L_k-d\ind_G)_+\}\right]\le4 .
+\end{equation}
+\phantomsection\label{n:f}For fixed $u$ average $\sqrt{r_{4k}(u,V)}$ over the stationary marginal of $V$ conditional on $Z=z$, obtaining a nonnegative function $f_u(z)$ of $L^2(\pi)$ norm at most one by Jensen. For $b=0,d$, set
+\[
+ g_b(y)=\min\{r_k(u,y),e^{b/2}\sqrt{r_k(u,y)}\}.
+\]
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.6cm,y=0.45cm,font=\small]
+\draw[->] (0,0) -- (12.6,0) node[right] {$r$};
+\draw[->] (0,0) -- (0,10) node[above] {$g_b$};
+\foreach \x in {2,4,...,12} {\draw (\x,0) -- (\x,-0.15) node[below] {$\x$};}
+\foreach \y in {2,4,6,8} {\draw (0,\y) -- (-0.15,\y) node[left] {$\y$};}
+\draw[densely dotted] (0,0) -- (9.5,9.5) node[above] {$r$};
+\draw[ink,line width=1pt] (0.000,0.000) -- (0.100,0.100) -- (0.200,0.200) -- (0.300,0.300) -- (0.400,0.400) -- (0.500,0.500) -- (0.600,0.600) -- (0.700,0.700) -- (0.800,0.800) -- (0.900,0.900) -- (1.000,1.000) -- (1.100,1.100) -- (1.200,1.200) -- (1.300,1.300) -- (1.400,1.400) -- (1.500,1.500) -- (1.600,1.600) -- (1.700,1.700) -- (1.800,1.800) -- (1.900,1.900) -- (2.000,2.000) -- (2.100,2.100) -- (2.200,2.200) -- (2.300,2.300) -- (2.400,2.400) -- (2.500,2.500) -- (2.600,2.600) -- (2.700,2.700) -- (2.800,2.800) -- (2.900,2.900) -- (3.000,3.000) -- (3.100,3.100) -- (3.200,3.200) -- (3.300,3.300) -- (3.400,3.400) -- (3.500,3.500) -- (3.600,3.600) -- (3.700,3.700) -- (3.800,3.800) -- (3.900,3.900) -- (4.000,4.000) -- (4.100,4.100) -- (4.200,4.200) -- (4.300,4.300) -- (4.400,4.400) -- (4.500,4.500) -- (4.600,4.600) -- (4.700,4.700) -- (4.800,4.800) -- (4.900,4.900) -- (5.000,5.000) -- (5.100,5.100) -- (5.200,5.200) -- (5.300,5.300) -- (5.400,5.400) -- (5.500,5.500) -- (5.600,5.600) -- (5.700,5.700) -- (5.800,5.800) -- (5.900,5.900) -- (6.000,6.000) -- (6.100,6.100) -- (6.200,6.200) -- (6.300,6.300) -- (6.400,6.400) -- (6.500,6.500) -- (6.600,6.600) -- (6.700,6.700) -- (6.800,6.800) -- (6.900,6.900) -- (7.000,7.000) -- (7.100,7.100) -- (7.200,7.200) -- (7.300,7.300) -- (7.400,7.395) -- (7.500,7.444) -- (7.600,7.494) -- (7.700,7.543) -- (7.800,7.592) -- (7.900,7.640) -- (8.000,7.688) -- (8.100,7.736) -- (8.200,7.784) -- (8.300,7.831) -- (8.400,7.878) -- (8.500,7.925) -- (8.600,7.972) -- (8.700,8.018) -- (8.800,8.064) -- (8.900,8.109) -- (9.000,8.155) -- (9.100,8.200) -- (9.200,8.245) -- (9.300,8.290) -- (9.400,8.334) -- (9.500,8.378) -- (9.600,8.422) -- (9.700,8.466) -- (9.800,8.510) -- (9.900,8.553) -- (10.000,8.596) -- (10.100,8.639) -- (10.200,8.681) -- (10.300,8.724) -- (10.400,8.766) -- (10.500,8.808) -- (10.600,8.850) -- (10.700,8.892) -- (10.800,8.933) -- (10.900,8.974) -- (11.000,9.016) -- (11.100,9.056) -- (11.200,9.097) -- (11.300,9.138) -- (11.400,9.178) -- (11.500,9.218) -- (11.600,9.258) -- (11.700,9.298) -- (11.800,9.338) -- (11.900,9.377) -- (12.000,9.416);
+\node[right] at (12,9.416) {$b=2$};
+\draw[ink,line width=1pt,dashed] (0.000,0.000) -- (0.100,0.100) -- (0.200,0.200) -- (0.300,0.300) -- (0.400,0.400) -- (0.500,0.500) -- (0.600,0.600) -- (0.700,0.700) -- (0.800,0.800) -- (0.900,0.900) -- (1.000,1.000) -- (1.100,1.049) -- (1.200,1.095) -- (1.300,1.140) -- (1.400,1.183) -- (1.500,1.225) -- (1.600,1.265) -- (1.700,1.304) -- (1.800,1.342) -- (1.900,1.378) -- (2.000,1.414) -- (2.100,1.449) -- (2.200,1.483) -- (2.300,1.517) -- (2.400,1.549) -- (2.500,1.581) -- (2.600,1.612) -- (2.700,1.643) -- (2.800,1.673) -- (2.900,1.703) -- (3.000,1.732) -- (3.100,1.761) -- (3.200,1.789) -- (3.300,1.817) -- (3.400,1.844) -- (3.500,1.871) -- (3.600,1.897) -- (3.700,1.924) -- (3.800,1.949) -- (3.900,1.975) -- (4.000,2.000) -- (4.100,2.025) -- (4.200,2.049) -- (4.300,2.074) -- (4.400,2.098) -- (4.500,2.121) -- (4.600,2.145) -- (4.700,2.168) -- (4.800,2.191) -- (4.900,2.214) -- (5.000,2.236) -- (5.100,2.258) -- (5.200,2.280) -- (5.300,2.302) -- (5.400,2.324) -- (5.500,2.345) -- (5.600,2.366) -- (5.700,2.387) -- (5.800,2.408) -- (5.900,2.429) -- (6.000,2.449) -- (6.100,2.470) -- (6.200,2.490) -- (6.300,2.510) -- (6.400,2.530) -- (6.500,2.550) -- (6.600,2.569) -- (6.700,2.588) -- (6.800,2.608) -- (6.900,2.627) -- (7.000,2.646) -- (7.100,2.665) -- (7.200,2.683) -- (7.300,2.702) -- (7.400,2.720) -- (7.500,2.739) -- (7.600,2.757) -- (7.700,2.775) -- (7.800,2.793) -- (7.900,2.811) -- (8.000,2.828) -- (8.100,2.846) -- (8.200,2.864) -- (8.300,2.881) -- (8.400,2.898) -- (8.500,2.915) -- (8.600,2.933) -- (8.700,2.950) -- (8.800,2.966) -- (8.900,2.983) -- (9.000,3.000) -- (9.100,3.017) -- (9.200,3.033) -- (9.300,3.050) -- (9.400,3.066) -- (9.500,3.082) -- (9.600,3.098) -- (9.700,3.114) -- (9.800,3.130) -- (9.900,3.146) -- (10.000,3.162) -- (10.100,3.178) -- (10.200,3.194) -- (10.300,3.209) -- (10.400,3.225) -- (10.500,3.240) -- (10.600,3.256) -- (10.700,3.271) -- (10.800,3.286) -- (10.900,3.302) -- (11.000,3.317) -- (11.100,3.332) -- (11.200,3.347) -- (11.300,3.362) -- (11.400,3.376) -- (11.500,3.391) -- (11.600,3.406) -- (11.700,3.421) -- (11.800,3.435) -- (11.900,3.450) -- (12.000,3.464);
+\node[right] at (12,3.464) {$b=0$};
+\draw[ink!60] (7.389,0) -- (7.389,7.389) node[pos=0.1,right] {$r=e^b$};
+\end{tikzpicture}
+\caption{The truncated density $g_b=\min\{r,e^{b/2}\sqrt r\}$ as a function of $r=r_k(u,y)$. It equals $r$ up to $r=e^b$ and grows like the square root after that. Hence $g_b\le r$, which bounds the mean, and $g_b^2\le e^b r$, which bounds the norm.}
+\label{fig:truncation}
+\end{figure}
+This is exactly the density of $S$ given $u$ multiplied by the exponential in \eqref{root} on the respective part of the event. Its mean is at most one, and $\|g_b\|_2\le e^{b/2}$ (Figure~\ref{fig:truncation}). Thus the contribution of $G^c$ given $u$ is bounded above by $\langle g_0,Q f_u\rangle\le1$. On $G$ it is
+\[
+ \langle g_d,M_TQ M_T f_u\rangle
+ \le 1+C_0 e^{-A_n/8}e^{d/2}.
+\]
+The first term uses the product of the means after restriction. This proves \eqref{root} for large $A_n$.
+
+Apply the entropy inequality $\E_{P_0}\log F\le\KL(P_0\Vert P_1)+\log\E_{P_1}F$ to the integrand of \eqref{root}. It is positive $P_0$-almost surely, and the inequality follows by Jensen after division by the density of $P_0$ relative to $P_1$. We obtain
+\[
+ I_{4k}\le 4(E_{4k}-E_k)+2\log4+
+ \E_{P_0}(L_k-d\ind_G)_+ .
+\]
+Since $\E (L_k)_-\le1/e$ by integration of $(-t\log t)_+$ against the product law,
+\[
+ \E(L_k-d\ind_G)_+
+ \le I_k+1/e-\E[\ind_G\min(d,(L_k)_+)] .
+\]
+Use $\Pp(G^c)\le 2\pi(T^c)$ and restrict the last expectation to $L_k>A_n/2$. This gives \eqref{driftineq} with $K=2\log4+1/e$.
+\end{proof}
+
+\section{Counting scales}\label{sec:count}
+\begin{proof}[Proof of Theorem~\ref{general}]
+\phantomsection\label{n:M}Suppose the shift is not Bernoulli, so $\Delta>0$ by Lemma~\ref{diam}. Let $J$ range over the sequence in \eqref{series}. Fix $M> 20000/\Delta^2$. Let $\lambda$ be a power of two with $M b_J\le \lambda<2M b_J$. Throughout the band of integers $J/3\le j\le2J/3$ take
+\[
+ k=2^j,\quad n=k/\lambda,\quad g=2k+n,\quad t=g+n,\qquad
+ l=\lceil14\log_2 J\rceil,\quad s=2^{j-l}.
+\]
+For all sufficiently large $J$ these are integers and $n\ge\lfloor2^{J/4}\rfloor$ since $\lambda=O_\Delta(J^2)$.
+
+\paragraph{The cost of filling the gap.}
+Rearranging \eqref{gap} gives
+\[
+ 2\beta(g,n)\ge D_t-\frac gn(D_s-D_t)-\frac{s+\sqrt{2sg E_n}}{n}.
+\]
+By subadditivity, $D_{2^{j+l}}\le D_t+t/2^{j+l}$. Since $D_t\ge\Delta$ and $E_{2^J}\le J^3$, uniformly over the band
+\begin{equation}\label{band}
+ 2\beta(g,n)\ge \Delta-(2\lambda+1)(D_{2^{j-l}}-D_{2^{j+l}})-o(1).
+\end{equation}
+Indeed the error is at most a constant times $\lambda 2^{-l}+\lambda\sqrt{2^{-l} E_{2^J}}$.
+
+\phantomsection\label{n:w}The sequence $(D_{2^i})$ decreases to $\Delta$. Define
+\[
+ w_J=D_{2^{\lceil J/3\rceil-l}}-D_{2^{\lfloor2J/3\rfloor+l}}.
+\]
+The enlarged index bands have bounded overlap because successive $J$ at least double and $l=o(J)$ (Figure~\ref{fig:bands}). Hence $\sum_J w_J<\infty$. The sum over $j$ of the differences in \eqref{band} is at most $2l w_J$ by telescoping. By the divergent series in \eqref{series}, some unbounded subsequence has $b_J(\log J)w_J/J\to0$. On this subsequence the sum of the penalties in \eqref{band} is $o(J)$. Thus all but $o(J)$ scales in the band have $\beta(g,n)\ge \Delta/3$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[->] (0,0) -- (12.4,0) node[right] {$j=\log_2 k$};
+\foreach \x/\lab in {2/{J/3},4/{2J/3},8/{4J/3}} {\draw (\x,0.1) -- (\x,-0.1) node[below] {$\lab$};}
+\fill[ink!15] (1.4,0.35) rectangle (4.6,0.85);
+\fill[ink!45] (2,0.35) rectangle (4,0.85);
+\fill[ink!15] (3.4,1.15) rectangle (8.6,1.65);
+\fill[ink!45] (4,1.15) rectangle (8,1.65);
+\node[anchor=east] at (1.3,0.6) {$J$};
+\node[anchor=east] at (3.3,1.4) {$2J$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (1.4,0.95) -- (2,0.95) node[midway,above=4pt] {$l$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (8,1.75) -- (8.6,1.75) node[midway,above=4pt] {$l$};
+\end{tikzpicture}
+\caption{The scales used for two successive values of $J$, drawn for ratio two. Dark: the band $J/3\le j\le 2J/3$. Light: the enlargement by $l=\lceil14\log_2J\rceil$ on each side, which enters $w_J$. Since $l=o(J)$, each scale lies in a bounded number of enlarged bands, so the drops $w_J$ of the decreasing sequence $D_{2^i}$ are summable.}
+\label{fig:bands}
+\end{figure}
+\paragraph{The likelihood forced by the coupling.}
+The disjoint dyadic increments $\delta_{k/2}$ sum to at most $E_{2^J}$. There are at most $1152E_{2^J}/(\lambda \Delta^2)<J/12$ indices in the band with $\delta_{k/2}>\lambda\Delta^2/1152$. At each remaining index with $\beta(g,n)\ge \Delta/3$, Lemma~\ref{lower} implies
+\[
+ \Pp(L_k>A_n/2)\ge \Delta/3-\Delta/24-e^{-a_J/2}\ge \Delta/4
+\]
+for large $J$. There are at least $J/6$ such indices.
+
+\paragraph{The contradiction.}
+In Lemma~\ref{drift}, each of these indices contributes a subtraction of at least $\Delta a_J/64$. All other subtractions are nonnegative. The sum of the left sides of \eqref{driftineq} is bounded below by $-2E_{2^J}$ since the differences telescope on the two parity classes of $j$. Similarly $\sum_j(E_{4k}-E_k)\le 2E_{2^J}$. Hence
+\[
+ (\Delta/384)J a_J\le10 E_{2^J}+O(J).
+\]
+This contradicts $b_J=o(a_J)$, proving the theorem.
+\end{proof}
+
+\section{A criterion using only separated words}\label{sep}
+
+\phantomsection\label{n:iota}The information $E_n$ includes the sites immediately next to the past. Here we give two tests that use only words separated from the past by a gap of comparable length. Write
+\[
+ \iota(g,n)=I(U;X_{g+1}^{g+n}),\qquad
+ q_{g,n}(u)=\sum_y\min\{\Pp(X_{g+1}^{g+n}=y\mid U=u),\Pp(X_1^n=y)\}.
+\]
+Thus $q_{g,n}$ is one minus conditional total variation.
+
+\begin{theorem}\label{overlap}
+Suppose $X$ is strongly mixing. If for some $\eta>0$ and a sequence $n\to\infty$, $0\le g=O(n)$,
+\[
+ \Pp\{q_{g,n}(U)\ge\eta\}\ge\tfrac12+\eta ,
+\]
+then the shift is Bernoulli. In particular $\liminf_{n\to\infty}\iota(\lfloor cn\rfloor,n)<\infty$ for any one fixed $c>0$ suffices.
+\end{theorem}
+
+\begin{proof}
+We first strengthen Lemma~\ref{diam}. Suppose that for every coupling of pasts we can match a delayed word of length $m$ after $r=O(m)$ letters with probability at least $p_*>0$, along a common sequence $m\to\infty$. The starting position may be randomly chosen independently of the pasts from a list of positions in this range. We explain the cost estimate for a fixed position and then average.
+
+\phantomsection\label{n:au}Fix a chunk length $s$ and $\xi>0$. There exists a bounded nonnegative function $a$ on histories with
+\[
+ W_s(K_s(u),K_s(u'))\le a(u)+a(u'),\qquad 2\E a(U)\le D_s+\xi .
+\]
+Indeed quantize the compact simplex of $s$-word laws to a finite net of radius below $\xi/4$. Every coupling of the discrete marginal lifts by independent sampling inside its cells. The maximum expected cost changes by at most twice the radius. Apply finite transport duality for the maximum and average the two potentials by symmetry. The diagonal constraint gives nonnegativity. Adding the radius to the common potential gives the assertion.
+
+Given the two histories, maximally couple the two delayed words and record the agreement bit. On agreement retain the common word and couple the gaps in chunks given the respective histories and this word. On disagreement discard the proposed words. For each side take the conditional word marginal on disagreement given both histories and attach the ordinary conditional gap law given that word and its own history. Couple the resulting laws of the \emph{whole} segment chronologically in chunks. There is no further disagreement constraint. These two branches together have the required conditional marginals (Figure~\ref{fig:branches}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\node[draw=ink,fill=white,align=center,text width=5.2cm,inner sep=4pt] (a) at (0,0) {two pasts; maximal coupling of the delayed words of length $m$};
+\node[draw=ink,fill=ink!10,align=center,text width=4.6cm,inner sep=4pt] (b) at (-3.4,-1.7) {agree (probability $p_r$): keep the common word, couple the gaps in chunks given each past and that word};
+\node[draw=ink,fill=white,align=center,text width=4.6cm,inner sep=4pt] (c) at (3.4,-1.7) {disagree: redraw each word given disagreement, attach its own gap law, couple the whole segment in chunks};
+\node[draw=ink,fill=white,align=center,text width=7.0cm,inner sep=4pt] (d) at (0,-3.5) {expected cost at most $(r+m-p_rm)(D_s+\xi)+o(m)$};
+\foreach \u/\v in {a/b,a/c,b/d,c/d} {\draw[-{Stealth},ink] (\u) -- (\v);}
+\end{tikzpicture}
+\caption{The two branches in the proof of Theorem~\ref{overlap}. The letters of an agreed word cost nothing, which gives the saving $p_rm$. Each branch keeps the correct conditional law on each side.}
+\label{fig:branches}
+\end{figure}
+On agreement the expected divergence for each gap, weighted by the branch probability, is at most $E_m$ by the proof of Lemma~\ref{diam} and domination by the unrestricted marginal. On disagreement the corresponding weighted divergence for the whole segment is at most $\log 2$. Indeed revealing the bit costs at most its entropy given the histories, and attaching the same conditional gap kernel preserves divergence. Thus replacing actual chunk predictions by ordinary ones incurs $o(m)$ additional cost for fixed $s$, by Pinsker and Cauchy--Schwarz.
+
+For clarity, on a branch of probability $p$ and a charged segment of length $L=O(m)$ the two ordinary predictions cost at most
+\[
+ pL(D_s+\xi)+o(m).
+\]
+Choose a common uniform offset among $0,\ldots,s-1$ and pay at most $2s$ at the ends. Each offset preserves the same marginal sublaws. Averaging the chunk costs over offsets counts each eligible start once with unit weight. The $L^1$ ergodic theorem for $a$ gives the bound since each branch marginal is dominated by the stationary path law. The error is uniform over initial couplings, branches and $L=O(m)$ by stationarity and boundedness. Strong mixing implies ergodicity.
+
+Consequently, if the agreement probability is $p_r$, the cost is at most $(r+m-p_rm)(D_s+\xi)+o(m)$. For a random position take the common total length $t=\max r+m$ and append the remaining suffix by ordinary optimal chunks at cost at most $(t-r-m)D_s+s$ in expectation. Averaging gives
+\[
+ tD_t\le(t-p_*m)(D_s+\xi)+o(m).
+\]
+Since $t/m$ is bounded, first letting $m\to\infty$, then $s\to\infty$ and $\xi\downarrow0$, gives $\Delta=0$.
+
+\phantomsection\label{n:Y}We now produce the agreements. In the delayed $n$-word choose $b$ disjoint subwords $Y_i$ of length $m=\lfloor n/(2b)\rfloor$, leaving gaps of length $m$ between them. Write $\mu$ for the stationary $n$-word law. For a past with $q_{g,n}(u)\ge\eta$, normalize the common part of its prediction and $\mu$ to a density $f$ relative to $\mu$. Thus $0\le f\le1/\eta$ and its law times $\eta$ is dominated by the prediction.
+
+For each $i$ take an event $B_i$ of $Y_i$ realizing the positive total variation discrepancy $v_i$ between the $f$-weighted and stationary subword laws. With expectations under $\mu$,
+\[
+ \frac1b\sum_i v_i
+ \le \|f-1\|_2
+ \left\|\frac1b\sum_i(\ind_{B_i}-\mu(B_i))\right\|_2
+ \le \eta^{-1/2}\sqrt{1/(4b)+\alpha(m+1)} .
+\]
+This holds for every such past since the mixing bound is uniform over the chosen events. Fix $b$ large so the right side is below $1/4$ for large $n$. Under any joining of histories both are good with probability at least $2\eta$. On those pairs the average common mass of the two predicted subwords is at least $\eta(1-1/4-1/4)=\eta/2$ by comparison through the stationary law. An independent uniform choice of subword therefore gives $p_*=\eta^2$. This proves the first assertion.
+
+For the last assertion, if $\iota(g,n)\le B$ on a subsequence then on at least three quarters of the pasts the conditional divergence from the stationary law is at most $4(B+1)$. For laws $P,Q$, Jensen gives $\sum\sqrt{PQ}\ge\exp(-\KL(P\Vert Q)/2)$ and Cauchy--Schwarz gives $(\sum\sqrt{PQ})^2\le2\sum\min(P,Q)$. Hence a fixed $\eta>0$ works.
+\end{proof}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[ink!15] (0,0) rectangle (2.4,0.6);
+\node at (1.2,0.3) {past $U$};
+\draw[dashed] (2.4,0) rectangle (5,0.6);
+\node at (3.7,0.3) {$g$};
+\foreach \i/\x in {1/5,2/7,3/9,4/11} {
+  \fill[ink!45] (\x,0) rectangle (\x+1,0.6);
+  \node[white] at (\x+0.5,0.3) {$Y_{\i}$};
+  \draw (\x+1,0) rectangle (\x+2,0.6);
+}
+\draw[decorate,decoration={brace,amplitude=5pt}] (5,0.75) -- (13,0.75) node[midway,above=5pt] {delayed word of length $n$};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (5,-0.1) -- (6,-0.1) node[midway,below=4pt] {$m$};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (6,-0.1) -- (7,-0.1) node[midway,below=4pt] {$m$};
+\end{tikzpicture}
+\caption{The subwords in the proof of Theorem~\ref{overlap}, drawn for $b=4$. Each has length $m=\lfloor n/(2b)\rfloor$ and consecutive ones are separated by $m$ letters, so their events are nearly uncorrelated.}
+\label{fig:subwords}
+\end{figure}
+\begin{cor}\label{bridge}
+\phantomsection\label{n:Bk}Put
+\[
+ B_k=\iota(k,4k)-\iota(k,k)+\iota(2k,4k)-\iota(2k,k).
+\]
+If $X$ is strongly mixing and $\liminf_{N\to\infty}N^{-1}\sum_{j=1}^{N}B_{2^j}<\infty$, the shift is Bernoulli.
+\end{cor}
+\begin{proof}
+In Lemma~\ref{drift} the divergence is at most $B_k$. For $I(U;Z\mid S)$ enlarge $Z$ to all $3k$ letters after $S$. For $I(U,S;V\mid Z)$ enlarge $(U,S)$ to the past through $2k$. Thus the positive entropy cost in \eqref{driftineq} can be replaced by $2B_k$.
+
+Retain the full loss $\E[\ind_G\min(d,(L_k)_+)]$ from that proof with $n=k$. In a non-Bernoulli process this tends to infinity. Indeed for any fixed $M>0$, take $\eta<e^{-M}/4$. By Theorem~\ref{overlap} at least $1/2-\eta$ of the pasts eventually have $q_{k,k}<\eta$. On each of them $\Pp(L_k\le M\mid U)\le e^M q_{k,k}<1/4$ by the definition of common mass. Thus $\liminf_k\Pp(L_k>M)\ge 3/16$. Since $\Pp(G^c)\to0$ and $d\to\infty$, the assertion follows by letting $M$ grow. Summation along the two dyadic parity classes has a fixed lower bound on the left, contradicting bounded average cost on a subsequence.
+\end{proof}
+
+\section{The remaining obstruction}\label{sec:obstruction}
+The two uses of strong mixing differ. The first controls expectations of truncated posterior weights against every event of a shorter word. The second controls the square roots of two densities under a reference law with the middle word as a separator. Neither step presupposes total variation mixing of the full past and future.
+
+For unrestricted strong mixing we know only $E_n=o(n)$. The sum of the information costs of introducing separators is bounded here by a multiple of $E_{2^J}$. When this is large compared to $J a_J$, the final inequality can hold without contradiction. The separated-word criteria leave open whether prediction can become nearly singular for a large set of pasts while the costs $B_k$ have diverging dyadic averages and very weak Bernoulli fails. Large excess entropy by itself does not disprove Bernoullicity.
+
+\section{Open problems}\label{sec:open}
+\phantomsection\label{n:open}Let $X$ be a stationary strongly mixing process on a finite alphabet.
+\begin{enumerate}
+\item Is there a function $\varphi$ with $\varphi(n)/\log n\to\infty$ such that the bound $E_n\le\varphi(n)$ for all $n$ implies that the shift is Bernoulli, with no rate of mixing assumed? The coefficients may tend to zero arbitrarily slowly, so that $a_J$ in Theorem~\ref{general} may grow arbitrarily slowly. The last inequality of Section~\ref{sec:count}, $(\Delta/384)Ja_J\le10E_{2^J}+O(J)$, is a contradiction only when $E_{2^J}$ is small compared with $Ja_J$.
+\item Suppose that $\alpha(n)=O(n^{-c})$ for some $c>0$. Does $E_n=O((\log n)^2)$ imply that the shift is Bernoulli? The hypothesis on mixing gives only that $a_J$ is at least a multiple of $J$, and the bound on $E_n$ gives that $b_J$ is at most a multiple of $J$. Thus $b_J=o(a_J)$ need not hold, and the last inequality of Section~\ref{sec:count} can be satisfied when $\Delta$ is small.
+\item Is there $\kappa>1$ such that $\liminf_{n\to\infty}\iota(\lfloor n^\kappa\rfloor,n)<\infty$ implies that the shift is Bernoulli? In the proof of Theorem~\ref{overlap} the delayed word starts after $r=O(m)$ letters. The gain in the bound $tD_t\le(t-p_*m)(D_s+\xi)+o(m)$ is a fixed fraction of $t$ because $t/m$ is bounded, and it is lost when $r/m\to\infty$.
+\item Does $\liminf_{k\to\infty}B_k<\infty$ imply that the shift is Bernoulli? Corollary~\ref{bridge} asks for bounded averages over consecutive dyadic scales, because its proof adds the inequality of Lemma~\ref{drift} over these scales and the differences $I_{4k}-I_k$ telescope. At a single scale the inequality only says that in a non-Bernoulli process $I_k-I_{4k}$ is at least a quantity tending to infinity minus $2B_k+K$. Since $I_k$ need not be bounded, this is not a contradiction.
+\end{enumerate}
+
+\section*{Acknowledgments}
+The research was carried out by AI agents, Codex (OpenAI) and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the
+funding declaration above.
+
+\section*{Data and code availability}
+\sloppy
+No data were used. The figures are drawn with TikZ in the source of this paper,
+which accompanies it. The Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}, the Math Brain method at
+\url{https://github.com/yspennstate/math-brain-public}, and this paper at
+\url{https://github.com/yspennstate/excess-entropy-and-the-bernoulli-property}. The methods
+of the project are described in~\cite{MathBrainRepo,MathBrainPaper,BrainFramework}.\par\fussy
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+Yitzchak Shmalo proposed the research direction and supplied the Math Brain research collection. OpenAI ChatGPT and
+Codex were used to develop the mathematical arguments and to write the text. Claude (Anthropic) was used to examine the
+arguments, to check the cited sources and to prepare the final version, including the figures and the table of notation.
+The argument works inside Ornstein's isomorphism theory, in the form given by
+Shields~\cite{Shields}; those results are theirs. The arguments have not been peer reviewed or
+checked with a proof assistant. The author takes responsibility for the mathematical claims,
+the citations and any remaining errors.
+
+\begin{thebibliography}{99}
+\bibitem{Small} R. C. Bradley, \href{https://msp.org/pjm/1990/146-2/pjm-v146-n2-p02-s.pdf}{On $\rho$-mixing except on small sets}, \emph{Pacific J. Math.} \textbf{146} (1990), 217--226.
+\bibitem{Br} R. C. Bradley, \href{https://doi.org/10.1214/154957805100000104}{Basic properties of strong mixing conditions. A survey and some open questions}, \emph{Probab. Surv.} \textbf{2} (2005), 107--144.
+\bibitem{FO} N. A. Friedman and D. S. Ornstein, \href{https://doi.org/10.1016/0001-8708(70)90010-1}{On isomorphism of weak Bernoulli transformations}, \emph{Adv. Math.} \textbf{5} (1970), 365--394.
+\bibitem{MS} R. McCabe and P. Shields, \href{https://doi.org/10.1016/0001-8708(71)90019-3}{A class of Markov shifts which are Bernoulli shifts}, \emph{Adv. Math.} \textbf{6} (1971), 323--328.
+\bibitem{OS} D. S. Ornstein and P. C. Shields, \href{https://doi.org/10.1016/0001-8708(73)90102-3}{Mixing Markov shifts of kernel type are Bernoulli}, \emph{Adv. Math.} \textbf{10} (1973), 143--146.
+\bibitem{Martin} N. F. G. Martin, \href{https://doi.org/10.1214/aop/1176996715}{The Rosenblatt mixing condition and Bernoulli shifts}, \emph{Ann. Probab.} \textbf{2} (1974), 333--338.
+\bibitem{Stritt} W. Strittmatter, \href{https://doi.org/10.1080/17442508908833564}{Measures of dependence for processes in metric spaces}, \emph{Stochastics Stochastics Rep.} \textbf{27} (1989), 33--50.
+\bibitem{Shields} P. C. Shields, \emph{The Theory of Bernoulli Shifts}, University of Chicago Press, 1973; web edition 1.01.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\end{thebibliography}
+\clearpage
+\pdflinkmargin=0pt
+\renewcommand{\arraystretch}{1.25}
+\section*{Table of notation}
+\addcontentsline{toc}{section}{Table of notation}
+\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.49\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Introduced\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$X=(X_i)_{i\in\Z},$ $X_i^j$ & stationary process on a finite alphabet; the word $(X_i,\ldots,X_j)$ & \S\ref{sec:question} & \hyperref[n:proc]{p.~\pageref*{n:proc}}\\
+$\Pp,$ $\E,$ $\ind_A,$ $o(\cdot),$ $O(\cdot),$ $\Z$ & probability, expectation, indicator of $A$, the order notation, the integers & \S\ref{sec:question} & \hyperref[n:proc]{p.~\pageref*{n:proc}}\\
+$U,$ $\sigma,$ $\cP$ & the past $X_{-\infty}^0$, its law, the $\sigma$-field it generates & \S\ref{sec:question} & \hyperref[n:proc]{p.~\pageref*{n:proc}}\\
+$\alpha(n)$ & strong mixing (Rosenblatt) coefficient & \S\ref{sec:question} & \hyperref[n:alpha]{p.~\pageref*{n:alpha}}\\
+$H(\cdot),$ $I(\cdot\,;\cdot)$ & entropy and mutual information, natural logarithms & \S\ref{sec:question} & \hyperref[n:ent]{p.~\pageref*{n:ent}}\\
+$H_n,$ $h$ & entropy of $X_1^n$ and entropy rate & \S\ref{sec:question} & \hyperref[n:ent]{p.~\pageref*{n:ent}}\\
+$E_n,$ $E_0,$ $\delta_k$ & excess entropy $H_n-nh$ with $E_0=0$, and the increment $E_{2k}-E_k$ & \S\ref{sec:question} & \hyperref[n:ent]{p.~\pageref*{n:ent}}\\
+$A_t,$ $a_J,$ $b_J$ & $\log(1/\alpha(t+1))$; its value at $\lfloor 2^{J/4}\rfloor$; $1+E_{2^J}/J$ & \S\ref{sec:question} & \hyperref[n:ab]{p.~\pageref*{n:ab}}\\
+$J$ & index of the dyadic scales in the general criterion & \S\ref{sec:question} & \eqref{series}, p.~\pageref{series}\\
+$W_t$ & optimal transport of $t$-words with the fraction of unequal letters as cost & \S\ref{sec:middle} & \hyperref[n:W]{p.~\pageref*{n:W}}\\
+$K_t(u)$ & law of $X_1^t$ given $U=u$ ($\law$ denotes law) & \S\ref{sec:middle} & \hyperref[n:W]{p.~\pageref*{n:W}}\\
+$D_t,$ $\Delta$ & largest mean $W_t$ distance between predictions, and $\lim_t D_t$ & \S\ref{sec:middle} & \hyperref[diam]{Lemma~\ref*{diam}}, p.~\pageref{diam}\\
+$\Gamma(\sigma,\sigma),$ $\gamma,$ $u^\prime$ & all couplings of $\sigma$ with itself, one such coupling, the second past & \S\ref{sec:middle} & \hyperref[n:W]{p.~\pageref*{n:W}}\\
+$\beta(g,n)$ & mean total variation between the delayed and the stationary $n$-word laws & \S\ref{sec:middle} & \hyperref[diam]{Lemma~\ref*{diam}}, p.~\pageref{diam}\\
+$\norm{\cdot}_{\tv}$ & total variation distance, half the $\ell^1$ distance & \S\ref{sec:middle} & \hyperref[n:tv]{p.~\pageref*{n:tv}}\\
+$g,$ $n,$ $s$ & gap length, word length, block length & \S\ref{sec:middle} & \hyperref[diam]{Lemma~\ref*{diam}}, p.~\pageref{diam}\\
+$Y,$ $Y^\prime$ & the two delayed words $X_{g+1}^{g+n}$ in the coupling & \S\ref{sec:middle} & \eqref{gap}, p.~\pageref{gap}\\
+$S,$ $\pi$ & the word $X_{k+1}^{2k}$ and the law of a $k$-word & \S\ref{sec:like} & \hyperref[n:S]{p.~\pageref*{n:S}}\\
+$r_k,$ $L_k,$ $I_k$ & likelihood ratio of $S$ given the past, $\log r_k(U,S)$, its mean & \S\ref{sec:like} & \hyperref[n:S]{p.~\pageref*{n:S}}\\
+$\lambda$ & the ratio $k/n$ & \S\ref{sec:like} & \hyperref[lower]{Lemma~\ref*{lower}}, p.~\pageref{lower}\\
+$W$ & the delayed word $X_{2k+n+1}^{2k+2n}$ (proof of the first likelihood lemma) & \S\ref{sec:like} & \hyperref[lower]{Lemma~\ref*{lower}}, p.~\pageref{lower}\\
+$Q,$ $\Pi,$ $C,$ $R,$ $M_D,$ $D$ & stationary kernel, mean projection, $Q-\Pi$, pair law $\pi(dx)Q(x,dy)$, multiplication by the indicator $\ind_D$ of a set $D$. In the lemma on the loss of information $Q$ is the law of $Z$ given $S$ & \S\ref{sec:like} & \hyperref[n:Q]{p.~\pageref*{n:Q}}\\
+$a,$ $\eps,$ $N,$ $T$ & cut coefficient, $a^{1/4}$, union of removed sets, truncation level $8/\eps$ (proof of the compression lemma). Later $T$ is the good set given by that lemma & \S\ref{sec:like} & \hyperref[n:eps]{p.~\pageref*{n:eps}}\\
+$B,$ $C_0$ & the good set of the compression lemma and its absolute constant & \S\ref{sec:like} & \hyperref[trim]{Lemma~\ref*{trim}}, p.~\pageref{trim}\\
+$K$ & absolute constant in the drift inequality & \S\ref{sec:like} & \hyperref[drift]{Lemma~\ref*{drift}}, p.~\pageref{drift}\\
+$V,$ $Z$ & the word $X_{4k+1}^{8k}$ and its first $k$ letters & \S\ref{sec:like} & \hyperref[n:V]{p.~\pageref*{n:V}}\\
+$P_0,$ $P_1,$ $\KL$ & true law, modified law, relative entropy & \S\ref{sec:like} & \hyperref[n:P]{p.~\pageref*{n:P}}\\
+$G,$ $d,$ $R$ & good event, $A_n/8$, the ratio $r_{4k}(U,V)$ (here $R$ is not the pair law above) & \S\ref{sec:like} & \hyperref[n:G]{p.~\pageref*{n:G}}\\
+$x_+$ & the positive part $\max(0,x)$ of a real number & \S\ref{sec:like} & \hyperref[drift]{Lemma~\ref*{drift}}, p.~\pageref{drift}\\
+$f_u,$ $g_b$ & averaged square root and truncated density in the root estimate & \S\ref{sec:like} & \hyperref[n:f]{p.~\pageref*{n:f}}\\
+$M,$ $j,$ $k,$ $t,$ $l$ & large constant, dyadic index, $k=2^j$, $t=g+n$, $\lceil 14\log_2 J\rceil$ & \S\ref{sec:count} & \hyperref[n:M]{p.~\pageref*{n:M}}\\
+$w_J$ & variation of $D$ over the enlarged band of scales & \S\ref{sec:count} & \hyperref[n:w]{p.~\pageref*{n:w}}\\
+$\iota(g,n)$ & mutual information of the past and $X_{g+1}^{g+n}$ & \S\ref{sep} & \hyperref[n:iota]{p.~\pageref*{n:iota}}\\
+$q_{g,n}(u)$ & common mass of the delayed prediction and the stationary law & \S\ref{sep} & \hyperref[n:iota]{p.~\pageref*{n:iota}}\\
+$\eta$ & fixed positive constant in the overlap test & \S\ref{sep} & \hyperref[overlap]{Theorem~\ref*{overlap}}, p.~\pageref{overlap}\\
+$a(u),$ $\xi,$ $p_*,$ $p_r,$ $r$ & potential for the transport cost, error, least probability of a match, probability of agreement, position of the word & \S\ref{sep} & \hyperref[n:au]{p.~\pageref*{n:au}}\\
+$m,$ $b,$ $Y_i$ & length, number and list of the separated subwords & \S\ref{sep} & \hyperref[n:Y]{p.~\pageref*{n:Y}}\\
+$\mu,$ $f,$ $B_i,$ $v_i$ & stationary word law, density of the common part, test events, discrepancies & \S\ref{sep} & \hyperref[n:Y]{p.~\pageref*{n:Y}}\\
+$B_k$ & sum of four differences of information; elsewhere $B$ denotes a set or a bound & \S\ref{sep} & \hyperref[n:Bk]{p.~\pageref*{n:Bk}}\\
+$\varphi,$ $\kappa$ & growth function and exponent & \S\ref{sec:open} & \hyperref[n:open]{p.~\pageref*{n:open}}\\
+\end{longtable}
+\end{document}
